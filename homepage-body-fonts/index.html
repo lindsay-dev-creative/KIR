@@ -118,10 +118,9 @@ img { max-width: 100%; display: block; }
 .hero { position: relative; color: var(--text-inverse); background-color: var(--band-dark);
   background-image: linear-gradient(rgba(11,22,21,.55), rgba(11,22,21,.55)), url("img/hero-kitchen.jpg");
   background-size: cover; background-position: center; }
-.hero .wrap { padding-top: 9rem; padding-bottom: 9rem; }
-.hero h1 { color: var(--text-inverse); max-width: 16ch; }
-.hero p { font-size: var(--fs-lg); max-width: 46ch; margin-bottom: var(--space-xl); }
-.hero__logo { width: 320px; max-width: 100%; height: auto; }
+.hero .wrap { padding-top: 9rem; padding-bottom: 9rem; text-align: center; }
+.hero h1 { color: var(--text-inverse); max-width: 16ch; margin-left: auto; margin-right: auto; }
+.hero p { font-size: var(--fs-lg); max-width: 46ch; margin: 0 auto var(--space-xl); }
 
 /* Sections */
 section { padding: var(--space-3xl) 0; }
@@ -188,7 +187,7 @@ section { padding: var(--space-3xl) 0; }
     <div class="wrap">
       <h1>A new chapter is coming</h1>
       <p>A new name. A new identity. The same passion for beautifully considered spaces.</p>
-      <img class="hero__logo" src="img/Kirby_Lane_2026_LOGO-prim-hor-wht.png" width="1600" height="258" alt="Kirby Lane">
+      <a class="btn btn--light" href="#">Schedule a Call</a>
     </div>
   </section>
 
