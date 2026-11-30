@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirby Lane | Body Font Test v01</title>
+
+<!-- Body font candidates: Hanken Grotesk and Newsreader (Google Fonts, SIL Open Font License), Trust 1A (Adobe Fonts) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<!-- Trust 1A (Adobe Fonts kit): 300, 400, 500, 700 -->
+<link rel="stylesheet" href="https://use.typekit.net/jus5vhs.css">
+
+<style>
+/* Trust 3A (heading font, licensed by Lyn Nov 19, 2026).
+   Uses the installed font first, then the web files in ./fonts. */
+@font-face { font-family: "KL Trust"; font-weight: 400; font-style: normal; font-display: swap;
+  src: local("Trust 3A Regular"), local("Trust3A-Regular"), url("fonts/Trust3A-Regular.woff2") format("woff2"); }
+@font-face { font-family: "KL Trust"; font-weight: 400; font-style: italic; font-display: swap;
+  src: local("Trust 3A Regular Italic"), local("Trust 3A Italic"), local("Trust3A-RegularItalic"), url("fonts/Trust3A-RegularItalic.woff2") format("woff2"); }
+@font-face { font-family: "KL Trust"; font-weight: 500; font-style: normal; font-display: swap;
+  src: local("Trust 3A Medium"), local("Trust3A-Medium"), url("fonts/Trust3A-Medium.woff2") format("woff2"); }
+@font-face { font-family: "KL Trust"; font-weight: 700; font-style: normal; font-display: swap;
+  src: local("Trust 3A Bold"), local("Trust3A-Bold"), url("fonts/Trust3A-Bold.woff2") format("woff2"); }
+
+
+:root {
+  --text-default: #28292A;
+  --text-subtle:  #43423F;
+  --text-muted:   #5D5E5F;
+  --text-accent:  #3A2120;
+  --text-inverse: #F1F2F2;
+  --heading-default: #0B1615;
+  --heading-subtle:  #1E2C2A;
+  --bg-page:           #F2F2ED;
+  --bg-surface:        #E0DFD7;
+  --bg-surface-sunken: #BFBEB7;
+  --btn-bg:          #3A2120;
+  --btn-text:        #F1F2F2;
+  --btn-hover-text:  #210D0C;
+  --btn-hover-border: #3A2120;
+  --band-dark: #364644;
+
+  --ff-heading: "KL Trust", Baskerville, serif;
+  --ff-body: "Hanken Grotesk", Arial, sans-serif;
+
+  --fw-body: 400;
+  --fw-bold: 600;
+  --fw-heading: 500;
+  --lh-body: 1.6;
+  --lh-heading: 1.2;
+
+  --fs-sm: 0.87rem; --fs-base: 1rem; --fs-lg: 1.15rem;
+  --fs-h6: 1.15rem; --fs-h5: 1.323rem; --fs-h4: 1.521rem;
+  --fs-h3: 1.749rem; --fs-h2: 2.011rem; --fs-h1: 2.313rem;
+
+  --space-xs: 0.25rem; --space-sm: 0.5rem; --space-md: 1rem; --space-lg: 1.5rem;
+  --space-xl: 2rem; --space-2xl: 3rem; --space-3xl: 4rem;
+}
+@media (min-width: 768px) {
+  :root { --fs-sm: 0.833rem; --fs-lg: 1.2rem; --fs-h6: 1.2rem; --fs-h5: 1.44rem; --fs-h4: 1.728rem;
+          --fs-h3: 2.074rem; --fs-h2: 2.488rem; --fs-h1: 2.986rem; }
+}
+@media (min-width: 1100px) {
+  :root { --fs-sm: 0.8rem; --fs-lg: 1.25rem; --fs-h6: 1.25rem; --fs-h5: 1.563rem; --fs-h4: 1.953rem;
+          --fs-h3: 2.441rem; --fs-h2: 3.052rem; --fs-h1: 3.815rem; }
+}
+
+html { font-size: 16px; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg-page); color: var(--text-default);
+  font-family: var(--ff-body); font-weight: var(--fw-body); font-size: var(--fs-base); line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--ff-heading); font-weight: var(--fw-heading);
+  line-height: var(--lh-heading); color: var(--heading-default); margin: 0 0 var(--space-md); }
+h1 { font-size: var(--fs-h1); } h2 { font-size: var(--fs-h2); } h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); } h5 { font-size: var(--fs-h5); } h6 { font-size: var(--fs-h6); }
+p { margin: 0 0 var(--space-md); max-width: 65ch; }
+strong { font-weight: var(--fw-bold); }
+a { color: var(--text-accent); }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-lg); }
+
+/* Review bar (not part of the design, kept in system font so it does not affect the read) */
+.review { position: sticky; top: 0; z-index: 50; background: #1b1b1b; color: #eee;
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.review__inner { max-width: 1200px; margin: 0 auto; padding: 10px var(--space-lg);
+  display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.review__fonts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.review button { font: inherit; color: #eee; background: transparent; border: 1px solid #555;
+  border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.review button[aria-pressed="true"] { background: #eee; color: #111; border-color: #eee; }
+.review button:focus-visible { outline: 2px solid #9ec5ff; outline-offset: 2px; }
+.review__info { flex-basis: 100%; opacity: .85; }
+
+/* Header */
+.site-header { background: var(--bg-page); border-bottom: 1px solid var(--bg-surface); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-lg); padding-top: var(--space-md); padding-bottom: var(--space-md); }
+.logo img { height: 32px; width: auto; }
+@media (max-width: 767px) { .logo img { height: 28px; } }
+.logo__text { font-family: var(--ff-heading); font-weight: var(--fw-heading); font-size: var(--fs-h5);
+  color: var(--heading-default); text-decoration: none; }
+.nav { display: flex; align-items: center; gap: var(--space-lg); }
+.nav a:not(.btn) { color: var(--text-default); text-decoration: none; font-weight: 500; }
+.nav a:not(.btn):hover { color: var(--text-accent); }
+@media (max-width: 767px) { .nav a:not(.btn) { display: none; } }
+
+.btn { display: inline-block; background: var(--btn-bg); color: var(--btn-text); text-decoration: none;
+  font-family: var(--ff-body); font-weight: 600; font-size: var(--fs-base);
+  padding: 12px 28px; border: 1px solid var(--btn-bg); transition: background .2s, color .2s; }
+.btn:hover { background: transparent; color: var(--btn-hover-text); border-color: var(--btn-hover-border); }
+.btn--light { background: var(--text-inverse); color: var(--heading-default); border-color: var(--text-inverse); }
+.btn--light:hover { background: transparent; color: var(--text-inverse); border-color: var(--text-inverse); }
+
+/* Hero */
+.hero { position: relative; color: var(--text-inverse); background-color: var(--band-dark);
+  background-image: linear-gradient(rgba(11,22,21,.55), rgba(11,22,21,.55)), url("img/hero-kitchen.jpg");
+  background-size: cover; background-position: center; }
+.hero .wrap { padding-top: 9rem; padding-bottom: 9rem; }
+.hero h1 { color: var(--text-inverse); max-width: 16ch; }
+.hero p { font-size: var(--fs-lg); max-width: 46ch; margin-bottom: var(--space-xl); }
+.hero__logo { width: 320px; max-width: 100%; height: auto; }
+
+/* Sections */
+section { padding: var(--space-3xl) 0; }
+.section-intro { max-width: 60ch; margin-bottom: var(--space-2xl); }
+.projects { background: var(--bg-page); }
+.grid-3 { display: grid; gap: var(--space-xl); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card__img { aspect-ratio: 4 / 3; display: grid; place-items: center; color: var(--text-inverse);
+  font-family: var(--ff-heading); font-size: var(--fs-h4); margin-bottom: var(--space-md); }
+.card__img--a { background: var(--band-dark); }
+.card__img--b { background: var(--text-accent); }
+.card__img--c { background: var(--bg-surface-sunken); color: var(--heading-default); }
+.card h3 { font-size: var(--fs-h5); margin-bottom: var(--space-sm); }
+.card p { color: var(--text-subtle); }
+.link { font-weight: var(--fw-bold); text-decoration: none; border-bottom: 1px solid currentColor; }
+
+.about { background: var(--bg-surface); }
+.about .wrap { display: grid; gap: var(--space-2xl); grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 900px) { .about .wrap { grid-template-columns: 5fr 7fr; } }
+.about__photo { aspect-ratio: 1 / 1; background: var(--bg-surface-sunken); object-fit: cover; width: 100%; }
+
+.quote { text-align: center; }
+.quote blockquote { margin: 0 auto; max-width: 52ch; }
+.quote blockquote p { font-family: var(--ff-heading); font-style: italic; font-size: var(--fs-h5);
+  line-height: 1.4; color: var(--heading-subtle); max-width: none; text-wrap: pretty; }
+.quote cite { font-style: normal; font-weight: var(--fw-bold); color: var(--text-muted); }
+
+.site-footer { background: var(--band-dark); color: var(--text-inverse); padding: var(--space-3xl) 0 var(--space-xl); }
+.site-footer h2 { color: var(--text-inverse); font-size: var(--fs-h3); max-width: 20ch; }
+.site-footer a { color: var(--text-inverse); }
+.site-footer a.btn--light { color: var(--heading-default); }
+.site-footer a.btn--light:hover { color: var(--text-inverse); }
+.footer__row { display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center;
+  justify-content: space-between; margin-top: var(--space-2xl); padding-top: var(--space-lg);
+  border-top: 1px solid rgba(241,242,242,.2); font-size: var(--fs-sm); }
+.footer__social { display: flex; gap: var(--space-lg); }
+</style>
+</head>
+<body>
+
+<div class="review" role="region" aria-label="Body font review controls">
+  <div class="review__inner">
+    <div class="review__fonts" id="font-buttons"></div>
+    <div class="review__info" id="font-info"></div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Kirby Lane home">
+      <img id="logo-img" src="img/kirby-lane-logo-horizontal.png" width="1600" height="258" alt="Kirby Lane">
+      <span class="logo__text" id="logo-text" hidden>Kirby Lane</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#">FAQ</a>
+      <a class="btn" href="#">Schedule a Call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>A new chapter is coming</h1>
+      <p>A new name. A new identity. The same passion for beautifully considered spaces.</p>
+      <img class="hero__logo" src="img/Kirby_Lane_2026_LOGO-prim-hor-wht.png" width="1600" height="258" alt="Kirby Lane">
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <div class="section-intro">
+        <h2>Recent Projects</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card__img card__img--a" aria-hidden="true">Switzer</div>
+          <h3>Switzer</h3>
+          <p>Photos and the project story are coming soon.</p>
+          <a class="link" href="#">View project</a>
+        </article>
+        <article class="card">
+          <div class="card__img card__img--b" aria-hidden="true">St. James</div>
+          <h3>St. James</h3>
+          <p>Photos and the project story are coming soon.</p>
+          <a class="link" href="#">View project</a>
+        </article>
+        <article class="card">
+          <div class="card__img card__img--c" aria-hidden="true">Wood Valley</div>
+          <h3>Wood Valley</h3>
+          <p>Photos and the project story are coming soon.</p>
+          <a class="link" href="#">View project</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <img class="about__photo" id="about-photo"
+           src="https://homestylesc.com/wp-content/uploads/2019/07/lyn-norton-headshot-768x768.jpg"
+           alt="Lyn Norton, owner and interior designer">
+      <div>
+        <h2>About Us</h2>
+        <p>Years ago, I discovered a passion for helping coworkers, friends, and family members uncover the potential of their home or place of business. Getting positive feedback across the board led to my decision and gave me the confidence to begin Home Style.</p>
+        <p>As a former art director, project manager, and commercial real estate broker, my combined experience aids in working through out-of-the-box environments for residential and commercial clients.</p>
+        <p><strong>Let me put my passion and expertise to use for you.</strong></p>
+        <a class="btn" href="#">Schedule a Call</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap">
+      <blockquote>
+        <p>"Lyn is wonderful and easy to work with. She has a great eye for design and can really turn a house into a beautiful home. If you want a new look for your home or you want staging done to sell it for above asking price Lyn is the one you want to&nbsp;talk&nbsp;to."</p>
+        <cite>Amy R.</cite>
+      </blockquote>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>Known by the builders, trusted by the owners</h2>
+    <a class="btn btn--light" href="#">Schedule a Call</a>
+    <div class="footer__row">
+      <span>Kirby Lane 2026 &copy; All rights reserved.</span>
+      <div class="footer__social">
+        <a href="https://www.facebook.com/homestyleSC/">Facebook</a>
+        <a href="https://www.instagram.com/homestyle_sc/">Instagram</a>
+        <a href="https://www.linkedin.com/in/lynnorton/">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var FONTS = [
+    { id: "hanken-grotesk", name: "Hanken Grotesk", stack: '"Hanken Grotesk", Arial, sans-serif',
+      note: "Plain and friendly. Stays out of the way so the headings lead." },
+    { id: "trust-1a", name: "Trust 1A", stack: '"trust-1a", Arial, sans-serif',
+      note: "Sans from the same Trust family as the headings, so body and headings share one voice. Light, Regular, Medium and Bold only, so buttons show Bold.",
+      license: "From Adobe Fonts (kit jus5vhs)." },
+    { id: "newsreader", group: "Serif", name: "Newsreader", stack: '"Newsreader", Georgia, serif',
+      note: "Editorial and warm, like a design magazine. Pairs well with Trust's classic feel." }
+  ];
+  var LICENSE = "Free on Google Fonts (SIL Open Font License).";
+
+  var root = document.documentElement;
+  var btnWrap = document.getElementById("font-buttons");
+  var info = document.getElementById("font-info");
+  var buttons = [];
+  var current = 0;
+
+  function apply(index) {
+    if (index < 0 || index >= FONTS.length) { index = 0; }
+    current = index;
+    var f = FONTS[index];
+    root.style.setProperty("--ff-body", f.stack);
+    if (f.weight) { root.style.setProperty("--fw-body", f.weight); } else { root.style.removeProperty("--fw-body"); }
+    if (f.size) { root.style.setProperty("--fs-base", f.size); } else { root.style.removeProperty("--fs-base"); }
+    buttons.forEach(function (b, i) { b.setAttribute("aria-pressed", i === index ? "true" : "false"); });
+    if (info) { info.textContent = f.name + ": " + f.note + " " + (f.license || LICENSE) + " Use the left and right arrow keys to switch."; }
+    try { history.replaceState(null, "", "#" + f.id); } catch (e) { /* file:// or sandbox can block this; safe to ignore */ }
+  }
+
+  if (btnWrap) {
+    FONTS.forEach(function (f, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = f.name;
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () { apply(i); });
+      btnWrap.appendChild(b);
+      buttons.push(b);
+    });
+  }
+
+  var start = 0;
+  var hash = (window.location.hash || "").replace("#", "");
+  if (hash) {
+    for (var i = 0; i < FONTS.length; i++) { if (FONTS[i].id === hash) { start = i; break; } }
+  }
+  apply(start);
+
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") { return; }
+    if (e.key === "ArrowRight") { apply((current + 1) % FONTS.length); }
+    if (e.key === "ArrowLeft") { apply((current - 1 + FONTS.length) % FONTS.length); }
+  });
+
+  // Logo fallback: if the logo file is missing, show the text wordmark
+  var logoImg = document.getElementById("logo-img");
+  var logoText = document.getElementById("logo-text");
+  if (logoImg && logoText) {
+    logoImg.addEventListener("error", function () { logoImg.hidden = true; logoText.hidden = false; });
+  }
+
+  // Photo fallback: keep the grey block if the live site image does not load
+  var photo = document.getElementById("about-photo");
+  if (photo) {
+    photo.addEventListener("error", function () { photo.removeAttribute("src"); photo.alt = ""; });
+  }
+})();
+</script>
+</body>
+</html>

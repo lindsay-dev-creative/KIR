@@ -13,4 +13,7 @@ Namecheap registration pricing and Instagram handle status, checked 18 August 20
 and its 2x PNG images. The images are served from https://kir.lindsaydev.com/email-signature/img/
 for use in Apple Mail and other clients.
 
+`homepage-body-fonts/` is a homepage mockup for comparing body fonts (Hanken Grotesk,
+Trust 1A, Newsreader) with Trust 3A headings. Live at https://kir.lindsaydev.com/homepage-body-fonts/
+
 Prices and availability move daily. Re-verify before purchasing.
