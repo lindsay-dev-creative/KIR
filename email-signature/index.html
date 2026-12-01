@@ -59,12 +59,12 @@
 <body>
 <main>
   <h1>Your Kirby Lane email signature</h1>
-  <p class="lede">This takes about two minutes. Open this page in Safari on the Mac where you use Apple Mail.</p>
+  <p class="lede">This takes about two minutes. Use the Apple Mail steps for your current email, and the Gmail steps for lyn@kirbylane.co.</p>
 
   <div class="card" id="signature">
 <!-- Signature starts -->
 <!-- Temporary email-change note. Remove it once contacts have switched to lyn@kirbylane.co. -->
-<div style="font-family:Georgia, 'Times New Roman', serif; font-size:13px; line-height:20px; color:#3D3A39;"><strong style="color:#3E4F48;">New email:</strong> Please use <a href="mailto:lyn@kirbylane.co" style="color:#3D3A39; font-weight:bold; text-decoration:underline;">lyn@kirbylane.co</a> for all future messages.</div>
+<div style="font-family:Georgia, 'Times New Roman', serif; font-size:13px; line-height:20px; color:#3D3A39;"><strong style="color:#3E4F48;">New email notice:</strong> Please use <a href="mailto:lyn@kirbylane.co" style="color:#3D3A39; font-weight:bold; text-decoration:underline;">lyn@kirbylane.co</a> for all future messages.</div>
 <div style="height:14px; font-size:1px; line-height:14px;">&nbsp;</div>
 <div style="font-family:Georgia, 'Times New Roman', serif; font-size:20px; line-height:26px; color:#3D3A39;">Lyn Norton</div>
 <div style="font-family:Georgia, 'Times New Roman', serif; padding-top:2px; font-size:13px; line-height:18px; color:#3E4F48;">Owner &amp; Design Director</div>
@@ -96,6 +96,17 @@
 
   <p class="note">If the logo doesn't show up after pasting, click and drag across the whole signature above to select it, press <span class="ui">Command&nbsp;C</span>, and paste again. The logo can take a second to appear in Mail.</p>
 
+  <h2>Add it to Gmail (lyn@kirbylane.co)</h2>
+  <ol>
+    <li>Open this page in Chrome, signed in as <strong>lyn@kirbylane.co</strong>, and click <strong>Copy signature</strong> above.</li>
+    <li>In Gmail, click the gear icon at the top right, then <span class="ui">See all settings</span>.</li>
+    <li>On the <span class="ui">General</span> tab, scroll down to <span class="ui">Signature</span> and click <span class="ui">Create new</span>. Name it <strong>Kirby Lane</strong>.</li>
+    <li>Click into the box and paste with <span class="ui">Command&nbsp;V</span>. Then delete the <strong>New email notice</strong> line at the top, since people writing to this address already have it.</li>
+    <li>Under <span class="ui">Signature defaults</span>, choose <strong>Kirby Lane</strong> for both new emails and replies/forwards.</li>
+    <li>Check <span class="ui">Insert signature before quoted text in replies</span>.</li>
+    <li>Scroll to the bottom and click <span class="ui">Save Changes</span>. Send a test email to yourself to check it.</li>
+  </ol>
+
   <h2>On your iPhone</h2>
   <p>The iPhone keeps its own signature. Open <span class="ui">Settings</span>, then <span class="ui">Apps</span>, <span class="ui">Mail</span>, <span class="ui">Signature</span>. You can type a short version there, like your name, title and phone number.</p>
 
@@ -110,7 +121,7 @@
 
     function done(ok) {
       status.textContent = ok
-        ? 'Copied. Now paste it into Mail (step 5).'
+        ? 'Copied. Now paste it into Mail or Gmail.'
         : 'Copying didn’t work. Select the signature and press Command C instead.';
     }
 
