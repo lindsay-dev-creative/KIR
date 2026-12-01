@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirby Lane | About</title>
+
+<!-- Body font candidates: Hanken Grotesk and Newsreader (Google Fonts, SIL Open Font License), Trust 1A (Adobe Fonts), Trust 3A (licensed by Lyn) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<!-- Trust 1A (Adobe Fonts kit): 300, 400, 500, 700 -->
+<link rel="stylesheet" href="https://use.typekit.net/jus5vhs.css">
+
+<style>
+/* Trust 3A (heading font, licensed by Lyn Nov 19, 2026).
+   Uses the installed font first, then the web files in ./fonts. */
+@font-face { font-family: "KL Trust"; font-weight: 400; font-style: normal; font-display: swap;
+  src: local("Trust 3A Regular"), local("Trust3A-Regular"), url("fonts/Trust3A-Regular.woff2") format("woff2"); }
+@font-face { font-family: "KL Trust"; font-weight: 400; font-style: italic; font-display: swap;
+  src: local("Trust 3A Regular Italic"), local("Trust 3A Italic"), local("Trust3A-RegularItalic"), url("fonts/Trust3A-RegularItalic.woff2") format("woff2"); }
+@font-face { font-family: "KL Trust"; font-weight: 500; font-style: normal; font-display: swap;
+  src: local("Trust 3A Medium"), local("Trust3A-Medium"), url("fonts/Trust3A-Medium.woff2") format("woff2"); }
+@font-face { font-family: "KL Trust"; font-weight: 700; font-style: normal; font-display: swap;
+  src: local("Trust 3A Bold"), local("Trust3A-Bold"), url("fonts/Trust3A-Bold.woff2") format("woff2"); }
+
+
+:root {
+  /* Color tokens from Figma (KIR Brand Guidelines > Tokens, Light). Names match the Figma code syntax. */
+  --bg-page:      #F9F6F1; /* pewter/100 */
+  --bg-surface:   #D4CFC5; /* pewter/200 */
+  --bg-accent:    #DED7C8; /* brass/200 */
+  --bg-inverse:   #2F3B36; /* juniper/800 */
+  --text-heading: #1A1817; /* neutral/950 */
+  --text-body:    #3D3A39; /* neutral/700 */
+  --text-muted:   #5B5756; /* neutral/600 */
+  --text-link:    #5E3D3C; /* cordovan/700 */
+  --text-inverse: #F8F6F5; /* neutral/100 */
+  --icon-default: #634B1F; /* brass/700 */
+  --icon-subtle:  #81693E; /* brass/600 */
+  --icon-accent:  #3E4F48; /* juniper/700 */
+  --icon-inverse: #C9BDA3; /* brass/300 */
+  --border-subtle:  #D4CFC5; /* pewter/200 */
+  --border-default: #B8B3AA; /* pewter/300 */
+  --border-strong:  #837E76; /* pewter/500 */
+  --border-focus:   #3E4F48; /* juniper/700 */
+
+  /* Page roles, mapped onto the tokens above */
+  --text-default: var(--text-body);
+  --text-subtle:  var(--text-body);
+  --text-accent:  var(--text-link);
+  --heading-default: var(--text-heading);
+  --heading-subtle:  var(--text-heading);
+  --bg-surface-sunken: var(--border-default);
+  --btn-bg:          var(--text-link);
+  --btn-text:        var(--text-inverse);
+  --btn-hover-text:  var(--text-heading);
+  --btn-hover-border: var(--text-link);
+  --band-dark: var(--bg-inverse);
+
+  --ff-heading: "KL Trust", Baskerville, serif;
+  --ff-body: "Hanken Grotesk", Arial, sans-serif;
+
+  --fw-body: 400;
+  --fw-bold: 600;
+  --fw-heading: 500;
+  --lh-body: 1.6;
+  --lh-heading: 1.2;
+
+  --fs-sm: 0.87rem; --fs-base: 1rem; --fs-lg: 1.15rem;
+  --fs-h6: 1.15rem; --fs-h5: 1.323rem; --fs-h4: 1.521rem;
+  --fs-h3: 1.749rem; --fs-h2: 2.011rem; --fs-h1: 2.313rem;
+
+  --space-xs: 0.25rem; --space-sm: 0.5rem; --space-md: 1rem; --space-lg: 1.5rem;
+  --space-xl: 2rem; --space-2xl: 3rem; --space-3xl: 4rem;
+}
+@media (min-width: 768px) {
+  :root { --fs-sm: 0.833rem; --fs-lg: 1.2rem; --fs-h6: 1.2rem; --fs-h5: 1.44rem; --fs-h4: 1.728rem;
+          --fs-h3: 2.074rem; --fs-h2: 2.488rem; --fs-h1: 2.986rem; }
+}
+@media (min-width: 1100px) {
+  :root { --fs-sm: 0.8rem; --fs-lg: 1.25rem; --fs-h6: 1.25rem; --fs-h5: 1.563rem; --fs-h4: 1.953rem;
+          --fs-h3: 2.441rem; --fs-h2: 3.052rem; --fs-h1: 3.815rem; }
+}
+
+html { font-size: 16px; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg-page); color: var(--text-default);
+  font-family: var(--ff-body); font-weight: var(--fw-body); font-size: var(--fs-base); line-height: var(--lh-body);
+  letter-spacing: var(--ls-body, normal);
+  -webkit-font-smoothing: antialiased; }
+/* Body tracking is per font; headings, logo text and the quote keep their own spacing. */
+h1, h2, h3, h4, h5, h6, .logo__text, .quote blockquote p { letter-spacing: normal; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--ff-heading); font-weight: var(--fw-heading);
+  line-height: var(--lh-heading); color: var(--heading-default); margin: 0 0 var(--space-md); }
+h1 { font-size: var(--fs-h1); } h2 { font-size: var(--fs-h2); } h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); } h5 { font-size: var(--fs-h5); } h6 { font-size: var(--fs-h6); }
+p { margin: 0 0 var(--space-md); max-width: 65ch; }
+strong { font-weight: var(--fw-bold); }
+a { color: var(--text-accent); }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-lg); }
+
+/* Review bar (not part of the design, kept in system font so it does not affect the read) */
+.review { position: sticky; top: 0; z-index: 50; background: #1b1b1b; color: #eee;
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.review__inner { max-width: 1200px; margin: 0 auto; padding: 10px var(--space-lg);
+  display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.review__fonts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex: 1 1 100%; }
+.review button { font: inherit; color: #eee; background: transparent; border: 1px solid #555;
+  border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.review button[aria-pressed="true"] { background: #eee; color: #111; border-color: #eee; }
+.review button:focus-visible { outline: 2px solid #9ec5ff; outline-offset: 2px; }
+.review__info { flex-basis: 100%; opacity: .85; }
+/* More fonts: hamburger on the right of the font bar, panel drops down under it */
+.review__more { position: relative; margin-left: auto; }
+.review .review__burger { border: 0; display: inline-flex; flex-direction: column; justify-content: center; gap: 4px;
+  width: 38px; height: 34px; padding: 0 10px; }
+.review__burger span { display: block; height: 2px; background: currentColor; border-radius: 1px; }
+.review .review__burger.is-active { background: #eee; color: #111; border-color: #eee; }
+.review__panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 220px;
+  background: #1b1b1b; border: 1px solid #555; border-radius: 6px; padding: 8px 0;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35); max-height: 75vh; overflow-y: auto; }
+.review__panel[hidden] { display: none; }
+.review__panel h2 { font-family: inherit; font-size: .75rem; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #999; margin: 8px 16px 4px; }
+.review .review__panel button { display: block; width: 100%; text-align: left; border: 0; border-radius: 0;
+  padding: 7px 16px; background: transparent; color: #eee; }
+.review .review__panel button:hover { background: #2c2c2c; }
+.review .review__panel button[aria-pressed="true"] { background: #eee; color: #111; }
+
+/* Header */
+.site-header { background: var(--bg-page); border-bottom: 1px solid var(--border-subtle); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-lg); padding-top: var(--space-md); padding-bottom: var(--space-md); }
+.logo img { height: 32px; width: auto; }
+@media (max-width: 767px) { .logo img { height: 28px; } }
+.logo__text { font-family: var(--ff-heading); font-weight: var(--fw-heading); font-size: var(--fs-h5);
+  color: var(--heading-default); text-decoration: none; }
+.nav { display: flex; align-items: center; gap: var(--space-lg); }
+.nav a:not(.btn) { color: var(--text-default); text-decoration: none; font-weight: 500; }
+.nav a:not(.btn):hover { color: var(--text-accent); }
+@media (max-width: 767px) { .nav a:not(.btn) { display: none; } }
+
+.btn { display: inline-block; background: var(--btn-bg); color: var(--btn-text); text-decoration: none;
+  font-family: var(--ff-body); font-weight: 600; font-size: var(--fs-base);
+  padding: 12px 28px; border: 1px solid var(--btn-bg); transition: background .2s, color .2s; }
+.btn:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+.btn:hover { background: transparent; color: var(--btn-hover-text); border-color: var(--btn-hover-border); }
+.btn--light { background: var(--text-inverse); color: var(--heading-default); border-color: var(--text-inverse); }
+.btn--light:hover { background: transparent; color: var(--text-inverse); border-color: var(--text-inverse); }
+
+/* Hero */
+.hero { position: relative; color: var(--text-inverse); background-color: var(--band-dark);
+  background-image: linear-gradient(rgba(21,25,24,.55), rgba(21,25,24,.55)), url("img/hero-kitchen.jpg");
+  background-size: cover; background-position: center; }
+.hero .wrap { padding-top: 9rem; padding-bottom: 9rem; text-align: center; }
+.hero h1 { color: var(--text-inverse); max-width: 16ch; margin-left: auto; margin-right: auto; }
+.hero p { font-size: var(--fs-lg); max-width: 46ch; margin: 0 auto var(--space-xl); }
+
+/* Sections */
+section { padding: var(--space-3xl) 0; }
+.section-intro { max-width: 60ch; margin-bottom: var(--space-2xl); }
+.projects { background: var(--bg-page); }
+.grid-3 { display: grid; gap: var(--space-xl); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  background: var(--bg-surface-sunken); margin-bottom: var(--space-md); }
+.card h3 { font-size: var(--fs-h5); margin-bottom: var(--space-sm); }
+.card p { color: var(--text-subtle); }
+.link { font-weight: var(--fw-bold); text-decoration: none; border-bottom: 1px solid currentColor; }
+
+.about { background: var(--bg-page); }
+.about .wrap { display: grid; gap: var(--space-2xl); grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 900px) { .about .wrap { grid-template-columns: 5fr 7fr; } }
+.about h1 { font-size: var(--fs-h2); }
+.about__photo { aspect-ratio: 1 / 1; background: var(--bg-surface-sunken); object-fit: cover; width: 100%; }
+.nav a[aria-current="page"]:not(.btn) { color: var(--text-accent); }
+.faq { background: var(--bg-page); }
+.faq__inner { max-width: 820px; margin: 0 auto; }
+.faq h2 { text-align: center; margin-bottom: var(--space-2xl); }
+.faq__list { border-bottom: 1px solid var(--border-default); }
+.faq__item { border-top: 1px solid var(--border-default); }
+.faq__item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-lg); padding: var(--space-lg) 0; font-family: var(--ff-heading); font-weight: var(--fw-heading);
+  font-size: var(--fs-h6); line-height: 1.35; color: var(--heading-default); letter-spacing: normal; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 4px; }
+.faq__icon { position: relative; flex: 0 0 16px; width: 16px; height: 16px; color: var(--icon-default); }
+.faq__icon::before, .faq__icon::after { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 1.5px;
+  background: currentColor; transition: transform .2s; }
+.faq__icon::after { transform: rotate(90deg); }
+.faq__item[open] .faq__icon::after { transform: rotate(0deg); }
+.faq__item p { max-width: none; margin: 0; padding: 0 var(--space-2xl) var(--space-lg) 0; }
+.faq__cta { text-align: center; margin-top: var(--space-2xl); }
+.faq__cta p { max-width: none; margin-bottom: var(--space-lg); }
+
+.quote { text-align: center; background: var(--bg-surface); padding: 6rem 0; }
+.quote blockquote { margin: 0 auto; max-width: 52ch; }
+.quote blockquote p { font-family: var(--ff-heading); font-style: italic; font-size: var(--fs-h5);
+  line-height: 1.4; color: var(--heading-subtle); max-width: none; text-wrap: pretty; }
+.quote cite { font-style: normal; font-weight: var(--fw-bold); color: var(--text-muted); }
+
+.site-footer { background: var(--band-dark); color: var(--text-inverse); padding: var(--space-3xl) 0 var(--space-xl); }
+.site-footer h2 { color: var(--text-inverse); font-size: var(--fs-h3); max-width: 20ch; }
+.site-footer a { color: var(--text-inverse); }
+.site-footer a.btn--light { color: var(--heading-default); }
+.site-footer a.btn--light:hover { color: var(--text-inverse); }
+.footer__row { display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center;
+  justify-content: space-between; margin-top: var(--space-2xl); padding-top: var(--space-lg);
+  border-top: 1px solid rgba(248,246,245,.2); font-size: var(--fs-sm); }
+.footer__social { display: flex; gap: var(--space-lg); }
+</style>
+</head>
+<body>
+
+<div class="review" role="region" aria-label="Body font review controls">
+  <div class="review__inner">
+    <div class="review__fonts" id="font-buttons"></div>
+    <div class="review__info" id="font-info"></div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Kirby Lane home">
+      <img id="logo-img" src="img/kirby-lane-logo-horizontal.png" width="1600" height="258" alt="Kirby Lane">
+      <span class="logo__text" id="logo-text" hidden>Kirby Lane</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#projects">Projects</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="./#faq">FAQ</a>
+      <a class="btn" href="#">Schedule a Call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="about" id="about">
+    <div class="wrap">
+      <img class="about__photo" id="about-photo"
+           src="https://homestylesc.com/wp-content/uploads/2019/07/lyn-norton-headshot-768x768.jpg"
+           alt="Lyn Norton, owner and interior designer">
+      <div>
+        <h1>About Us</h1>
+        <p>Years ago, I discovered a passion for helping coworkers, friends, and family members uncover the potential of their home or place of business. Getting positive feedback across the board led to my decision and gave me the confidence to begin Home Style.</p>
+        <p>As a former art director, project manager, and commercial real estate broker, my combined experience aids in working through out-of-the-box environments for residential and commercial clients.</p>
+        <p><strong>Let me put my passion and expertise to use for you.</strong></p>
+        <a class="btn" href="#">Schedule a Call</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>Known by the builders, trusted by the owners</h2>
+    <a class="btn btn--light" href="#">Schedule a Call</a>
+    <div class="footer__row">
+      <span>Kirby Lane 2026 &copy; All rights reserved.</span>
+      <div class="footer__social">
+        <a href="https://www.facebook.com/homestyleSC/">Facebook</a>
+        <a href="https://www.instagram.com/homestyle_sc/">Instagram</a>
+        <a href="https://www.linkedin.com/in/lynnorton/">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var FONTS = [
+    { id: "hanken-grotesk", name: "Hanken Grotesk", stack: '"Hanken Grotesk", Arial, sans-serif',
+      note: "Plain and friendly. Stays out of the way so the headings lead." },
+    { id: "trust-1a", name: "Trust 1A", stack: '"trust-1a", Arial, sans-serif', tracking: "0.01em",
+      note: "Sans from the same Trust family as the headings, so body and headings share one voice.",
+      license: "Available on Adobe Fonts, which covers the website. To use it in Canva, it needs a desktop license from MCKL Type: Regular, Italic, Medium and Bold for up to 3 users is $175." },
+    { id: "newsreader", group: "Serif", name: "Newsreader", stack: '"Newsreader", Georgia, serif',
+      note: "Editorial and warm, like a design magazine. Pairs well with Trust's classic feel." },
+    { id: "trust-3a", name: "Trust 3A", stack: '"KL Trust", Baskerville, serif', tracking: "0.02em",
+      note: "The same serif as the headings, so the whole brand uses one typeface.",
+      license: "You already have a license for Trust 3A from MCKL Type." }
+  ];
+  var LICENSE = "Free on Google Fonts (SIL Open Font License).";
+
+  // More fonts (hamburger menu): free Google Fonts, loaded only when picked.
+  var EXTRA = [
+    { group: "Sans", name: "Inter", family: "Inter:WGHT", fallback: "Arial, sans-serif" },
+    { group: "Sans", name: "DM Sans", family: "DM+Sans:WGHT", fallback: "Arial, sans-serif" },
+    { group: "Sans", name: "Work Sans", family: "Work+Sans:WGHT", fallback: "Arial, sans-serif" },
+    { group: "Sans", name: "Figtree", family: "Figtree:WGHT", fallback: "Arial, sans-serif" },
+    { group: "Sans", name: "Source Sans 3", family: "Source+Sans+3:WGHT", fallback: "Arial, sans-serif" },
+    { group: "Sans", name: "Karla", family: "Karla:WGHT", fallback: "Arial, sans-serif" },
+    { group: "Serif", name: "Lora", family: "Lora:WGHT", fallback: "Georgia, serif" },
+    { group: "Serif", name: "Source Serif 4", family: "Source+Serif+4:WGHT", fallback: "Georgia, serif" },
+    { group: "Serif", name: "Libre Caslon Text", family: "Libre+Caslon+Text:ital,wght@0,400;0,700;1,400", fallback: "Georgia, serif" },
+    { group: "Serif", name: "EB Garamond", family: "EB+Garamond:WGHT", fallback: "Georgia, serif" },
+    { group: "Serif", name: "Crimson Pro", family: "Crimson+Pro:WGHT", fallback: "Georgia, serif" },
+    { group: "Serif", name: "Literata", family: "Literata:WGHT", fallback: "Georgia, serif" }
+  ];
+  EXTRA.forEach(function (f) {
+    f.id = f.name.toLowerCase().replace(/ /g, "-");
+    f.family = f.family.replace("WGHT", "ital,wght@0,400;0,500;0,600;1,400");
+    f.stack = '"' + f.name + '", ' + f.fallback;
+    f.extra = true;
+  });
+  var ALL = FONTS.concat(EXTRA);
+  var loaded = {};
+  function loadFont(f) {
+    if (!f.family || loaded[f.id]) { return; }
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=" + f.family + "&display=swap";
+    document.head.appendChild(link);
+    loaded[f.id] = true;
+  }
+
+  var root = document.documentElement;
+  var btnWrap = document.getElementById("font-buttons");
+  var info = document.getElementById("font-info");
+  var buttons = [];
+  var current = 0;
+  var burger = null;
+  var panel = null;
+  var extraButtons = [];
+
+  function setMenu(open) {
+    if (!panel) { return; }
+    panel.hidden = !open;
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function apply(index) {
+    if (index < 0 || index >= ALL.length) { index = 0; }
+    current = index;
+    var f = ALL[index];
+    loadFont(f);
+    root.style.setProperty("--ff-body", f.stack);
+    if (f.weight) { root.style.setProperty("--fw-body", f.weight); } else { root.style.removeProperty("--fw-body"); }
+    if (f.size) { root.style.setProperty("--fs-base", f.size); } else { root.style.removeProperty("--fs-base"); }
+    if (f.tracking) { root.style.setProperty("--ls-body", f.tracking); } else { root.style.removeProperty("--ls-body"); }
+    buttons.forEach(function (b, i) { b.setAttribute("aria-pressed", i === index ? "true" : "false"); });
+    extraButtons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-id") === f.id ? "true" : "false"); });
+    if (burger) { burger.classList.toggle("is-active", !!f.extra); }
+    if (info) {
+      info.textContent = f.extra ? f.name
+        : f.name + ": " + f.note + " " + (f.license || LICENSE) + " Use the left and right arrow keys to switch.";
+    }
+    try { history.replaceState(null, "", "#" + f.id); } catch (e) { /* file:// or sandbox can block this; safe to ignore */ }
+  }
+
+  if (btnWrap) {
+    FONTS.forEach(function (f, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = f.name;
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () { apply(i); });
+      btnWrap.appendChild(b);
+      buttons.push(b);
+    });
+
+    var more = document.createElement("div");
+    more.className = "review__more";
+    burger = document.createElement("button");
+    burger.type = "button";
+    burger.className = "review__burger";
+    burger.setAttribute("aria-label", "More fonts");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-controls", "more-fonts");
+    burger.innerHTML = "<span></span><span></span><span></span>";
+    panel = document.createElement("div");
+    panel.className = "review__panel";
+    panel.id = "more-fonts";
+    panel.hidden = true;
+    ["Sans", "Serif"].forEach(function (g) {
+      var h = document.createElement("h2");
+      h.textContent = g;
+      panel.appendChild(h);
+      ALL.forEach(function (f, idx) {
+        if (!f.extra || f.group !== g) { return; }
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = f.name;
+        b.setAttribute("data-id", f.id);
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () { apply(idx); setMenu(false); burger.focus(); });
+        panel.appendChild(b);
+        extraButtons.push(b);
+      });
+    });
+    burger.addEventListener("click", function () { setMenu(panel.hidden); });
+    document.addEventListener("click", function (e) { if (!more.contains(e.target)) { setMenu(false); } });
+    more.appendChild(burger);
+    more.appendChild(panel);
+    btnWrap.appendChild(more);
+  }
+
+  var start = 0;
+  var hash = (window.location.hash || "").replace("#", "");
+  if (hash) {
+    for (var i = 0; i < ALL.length; i++) { if (ALL[i].id === hash) { start = i; break; } }
+  }
+  apply(start);
+
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (e.key === "Escape" && panel && !panel.hidden) { setMenu(false); burger.focus(); return; }
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") { return; }
+    // Arrow keys cycle the four main fonts; from a dropdown font they jump back to them.
+    var n = FONTS.length;
+    var c = current < n ? current : -1;
+    if (e.key === "ArrowRight") { apply((c + 1) % n); }
+    if (e.key === "ArrowLeft") { apply(c < 0 ? n - 1 : (c - 1 + n) % n); }
+  });
+
+  // Logo fallback: if the logo file is missing, show the text wordmark
+  var logoImg = document.getElementById("logo-img");
+  var logoText = document.getElementById("logo-text");
+  if (logoImg && logoText) {
+    logoImg.addEventListener("error", function () { logoImg.hidden = true; logoText.hidden = false; });
+  }
+
+  // Photo fallback: keep the grey block if the live site image does not load
+  var photo = document.getElementById("about-photo");
+  if (photo) {
+    photo.addEventListener("error", function () { photo.removeAttribute("src"); photo.alt = ""; });
+  }
+})();
+</script>
+</body>
+</html>
