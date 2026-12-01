@@ -169,10 +169,24 @@ section { padding: var(--space-3xl) 0; }
 .card p { color: var(--text-subtle); }
 .link { font-weight: var(--fw-bold); text-decoration: none; border-bottom: 1px solid currentColor; }
 
-.about { background: var(--bg-page); }
-.about .wrap { display: grid; gap: var(--space-2xl); grid-template-columns: 1fr; align-items: center; }
-@media (min-width: 900px) { .about .wrap { grid-template-columns: 5fr 7fr; } }
-.about__photo { aspect-ratio: 1 / 1; background: var(--bg-surface-sunken); object-fit: cover; width: 100%; }
+.faq { background: var(--bg-page); }
+.faq__inner { max-width: 820px; margin: 0 auto; }
+.faq h2 { text-align: center; margin-bottom: var(--space-2xl); }
+.faq__list { border-bottom: 1px solid var(--border-default); }
+.faq__item { border-top: 1px solid var(--border-default); }
+.faq__item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-lg); padding: var(--space-lg) 0; font-family: var(--ff-heading); font-weight: var(--fw-heading);
+  font-size: var(--fs-h6); line-height: 1.35; color: var(--heading-default); letter-spacing: normal; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 4px; }
+.faq__icon { position: relative; flex: 0 0 16px; width: 16px; height: 16px; color: var(--icon-default); }
+.faq__icon::before, .faq__icon::after { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 1.5px;
+  background: currentColor; transition: transform .2s; }
+.faq__icon::after { transform: rotate(90deg); }
+.faq__item[open] .faq__icon::after { transform: rotate(0deg); }
+.faq__item p { max-width: none; margin: 0; padding: 0 var(--space-2xl) var(--space-lg) 0; }
+.faq__cta { text-align: center; margin-top: var(--space-2xl); }
+.faq__cta p { max-width: none; margin-bottom: var(--space-lg); }
 
 .quote { text-align: center; background: var(--bg-surface); padding: 6rem 0; }
 .quote blockquote { margin: 0 auto; max-width: 52ch; }
@@ -208,8 +222,8 @@ section { padding: var(--space-3xl) 0; }
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#">FAQ</a>
+      <a href="#">About</a>
+      <a href="#faq">FAQ</a>
       <a class="btn" href="#">Schedule a Call</a>
     </nav>
   </div>
@@ -261,17 +275,36 @@ section { padding: var(--space-3xl) 0; }
     </div>
   </section>
 
-  <section class="about" id="about">
+  <section class="faq" id="faq">
     <div class="wrap">
-      <img class="about__photo" id="about-photo"
-           src="https://homestylesc.com/wp-content/uploads/2019/07/lyn-norton-headshot-768x768.jpg"
-           alt="Lyn Norton, owner and interior designer">
-      <div>
-        <h2>About Us</h2>
-        <p>Years ago, I discovered a passion for helping coworkers, friends, and family members uncover the potential of their home or place of business. Getting positive feedback across the board led to my decision and gave me the confidence to begin Home Style.</p>
-        <p>As a former art director, project manager, and commercial real estate broker, my combined experience aids in working through out-of-the-box environments for residential and commercial clients.</p>
-        <p><strong>Let me put my passion and expertise to use for you.</strong></p>
-        <a class="btn" href="#">Schedule a Call</a>
+      <div class="faq__inner">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq__list">
+          <details class="faq__item">
+            <summary>When should I bring an interior designer into a custom home build?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <p>As early as you can, ideally while the plans are still being drawn. Starting before construction lets us review the layout, plan lighting and plumbing locations, and settle selections before rough-in. That means fewer surprises for the builder and better decisions, made earlier, for you.</p>
+          </details>
+          <details class="faq__item">
+            <summary>How does an interior designer work with my builder?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <p>We work alongside your builder and their project coordinator from early selections through the final finishes. We read the plans, respect the construction sequence, and deliver selections on the builder&rsquo;s schedule. Lyn&rsquo;s time on job sites means we speak the same language as the builder&rsquo;s team.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Do I need an interior designer if my builder has a selections coordinator?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <p>A selections coordinator keeps choices moving within the builder&rsquo;s options. We look at the whole home: how each room will be lived in, how the finishes work together, and how the home will be furnished once it is built. The two roles work well side by side.</p>
+          </details>
+          <details class="faq__item">
+            <summary>What does full service interior design include?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <p>Full service design carries a home from the first selection to the last piece of art. That includes finish and fixture selections, kitchen and bath design, lighting and plumbing selections, furniture, artwork, window treatments, and soft goods, all coordinated so the home feels finished, not just designed.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Can you help furnish the home after it is built?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <p>Yes. Furnishing is part of how we finish a home, and we are happy to begin once construction is complete. We select furniture, art, rugs, lighting, and soft goods that suit the home and the way your family lives in it.</p>
+          </details>
+        </div>
+        <div class="faq__cta">
+          <p>Have a question we did not cover? We would love to hear about your home.</p>
+          <a class="btn" href="#">Schedule a Call</a>
+        </div>
       </div>
     </div>
   </section>
