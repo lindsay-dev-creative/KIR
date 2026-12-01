@@ -96,6 +96,10 @@ img { max-width: 100%; display: block; }
 .review button[aria-pressed="true"] { background: #eee; color: #111; border-color: #eee; }
 .review button:focus-visible { outline: 2px solid #9ec5ff; outline-offset: 2px; }
 .review__info { flex-basis: 100%; opacity: .85; }
+.review select { font: inherit; color: #eee; background: #1b1b1b; border: 1px solid #555;
+  border-radius: 4px; padding: 6px 10px; cursor: pointer; }
+.review select.is-active { background: #eee; color: #111; border-color: #eee; }
+.review select:focus-visible { outline: 2px solid #9ec5ff; outline-offset: 2px; }
 
 /* Header */
 .site-header { background: var(--bg-page); border-bottom: 1px solid var(--bg-surface); }
@@ -280,22 +284,63 @@ section { padding: var(--space-3xl) 0; }
   ];
   var LICENSE = "Free on Google Fonts (SIL Open Font License).";
 
+  // More fonts dropdown: free Google Fonts, loaded only when picked.
+  var EXTRA = [
+    { group: "Sans", name: "Inter", family: "Inter:WGHT", fallback: "Arial, sans-serif" },
+    { group: "Sans", name: "DM Sans", family: "DM+Sans:WGHT", fallback: "Arial, sans-serif" },
+    { group: "Sans", name: "Work Sans", family: "Work+Sans:WGHT", fallback: "Arial, sans-serif" },
+    { group: "Sans", name: "Figtree", family: "Figtree:WGHT", fallback: "Arial, sans-serif" },
+    { group: "Sans", name: "Source Sans 3", family: "Source+Sans+3:WGHT", fallback: "Arial, sans-serif" },
+    { group: "Sans", name: "Karla", family: "Karla:WGHT", fallback: "Arial, sans-serif" },
+    { group: "Serif", name: "Lora", family: "Lora:WGHT", fallback: "Georgia, serif" },
+    { group: "Serif", name: "Source Serif 4", family: "Source+Serif+4:WGHT", fallback: "Georgia, serif" },
+    { group: "Serif", name: "Libre Caslon Text", family: "Libre+Caslon+Text:ital,wght@0,400;0,700;1,400", fallback: "Georgia, serif" },
+    { group: "Serif", name: "EB Garamond", family: "EB+Garamond:WGHT", fallback: "Georgia, serif" },
+    { group: "Serif", name: "Crimson Pro", family: "Crimson+Pro:WGHT", fallback: "Georgia, serif" },
+    { group: "Serif", name: "Literata", family: "Literata:WGHT", fallback: "Georgia, serif" }
+  ];
+  EXTRA.forEach(function (f) {
+    f.id = f.name.toLowerCase().replace(/ /g, "-");
+    f.family = f.family.replace("WGHT", "ital,wght@0,400;0,500;0,600;1,400");
+    f.stack = '"' + f.name + '", ' + f.fallback;
+    f.extra = true;
+  });
+  var ALL = FONTS.concat(EXTRA);
+  var loaded = {};
+  function loadFont(f) {
+    if (!f.family || loaded[f.id]) { return; }
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=" + f.family + "&display=swap";
+    document.head.appendChild(link);
+    loaded[f.id] = true;
+  }
+
   var root = document.documentElement;
   var btnWrap = document.getElementById("font-buttons");
   var info = document.getElementById("font-info");
   var buttons = [];
   var current = 0;
+  var select = null;
 
   function apply(index) {
-    if (index < 0 || index >= FONTS.length) { index = 0; }
+    if (index < 0 || index >= ALL.length) { index = 0; }
     current = index;
-    var f = FONTS[index];
+    var f = ALL[index];
+    loadFont(f);
     root.style.setProperty("--ff-body", f.stack);
     if (f.weight) { root.style.setProperty("--fw-body", f.weight); } else { root.style.removeProperty("--fw-body"); }
     if (f.size) { root.style.setProperty("--fs-base", f.size); } else { root.style.removeProperty("--fs-base"); }
     if (f.tracking) { root.style.setProperty("--ls-body", f.tracking); } else { root.style.removeProperty("--ls-body"); }
     buttons.forEach(function (b, i) { b.setAttribute("aria-pressed", i === index ? "true" : "false"); });
-    if (info) { info.textContent = f.name + ": " + f.note + " " + (f.license || LICENSE) + " Use the left and right arrow keys to switch."; }
+    if (select) {
+      select.value = f.extra ? f.id : "";
+      select.classList.toggle("is-active", !!f.extra);
+    }
+    if (info) {
+      info.textContent = f.extra ? f.name
+        : f.name + ": " + f.note + " " + (f.license || LICENSE) + " Use the left and right arrow keys to switch.";
+    }
     try { history.replaceState(null, "", "#" + f.id); } catch (e) { /* file:// or sandbox can block this; safe to ignore */ }
   }
 
@@ -309,20 +354,46 @@ section { padding: var(--space-3xl) 0; }
       btnWrap.appendChild(b);
       buttons.push(b);
     });
+
+    select = document.createElement("select");
+    select.setAttribute("aria-label", "More fonts");
+    var first = document.createElement("option");
+    first.value = "";
+    first.textContent = "More fonts";
+    select.appendChild(first);
+    ["Sans", "Serif"].forEach(function (g) {
+      var og = document.createElement("optgroup");
+      og.label = g;
+      EXTRA.forEach(function (f) {
+        if (f.group !== g) { return; }
+        var o = document.createElement("option");
+        o.value = f.id;
+        o.textContent = f.name;
+        og.appendChild(o);
+      });
+      select.appendChild(og);
+    });
+    select.addEventListener("change", function () {
+      for (var j = 0; j < ALL.length; j++) { if (ALL[j].id === select.value) { apply(j); return; } }
+    });
+    btnWrap.appendChild(select);
   }
 
   var start = 0;
   var hash = (window.location.hash || "").replace("#", "");
   if (hash) {
-    for (var i = 0; i < FONTS.length; i++) { if (FONTS[i].id === hash) { start = i; break; } }
+    for (var i = 0; i < ALL.length; i++) { if (ALL[i].id === hash) { start = i; break; } }
   }
   apply(start);
 
   document.addEventListener("keydown", function (e) {
     var tag = (e.target && e.target.tagName) || "";
-    if (tag === "INPUT" || tag === "TEXTAREA") { return; }
-    if (e.key === "ArrowRight") { apply((current + 1) % FONTS.length); }
-    if (e.key === "ArrowLeft") { apply((current - 1 + FONTS.length) % FONTS.length); }
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") { return; }
+    // Arrow keys cycle the four main fonts; from a dropdown font they jump back to them.
+    var n = FONTS.length;
+    var c = current < n ? current : -1;
+    if (e.key === "ArrowRight") { apply((c + 1) % n); }
+    if (e.key === "ArrowLeft") { apply(c < 0 ? n - 1 : (c - 1 + n) % n); }
   });
 
   // Logo fallback: if the logo file is missing, show the text wordmark
