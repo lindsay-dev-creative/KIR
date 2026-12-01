@@ -169,12 +169,12 @@ section { padding: var(--space-3xl) 0; }
 .card p { color: var(--text-subtle); }
 .link { font-weight: var(--fw-bold); text-decoration: none; border-bottom: 1px solid currentColor; }
 
-.about { background: var(--bg-surface); }
+.about { background: var(--bg-page); }
 .about .wrap { display: grid; gap: var(--space-2xl); grid-template-columns: 1fr; align-items: center; }
 @media (min-width: 900px) { .about .wrap { grid-template-columns: 5fr 7fr; } }
 .about__photo { aspect-ratio: 1 / 1; background: var(--bg-surface-sunken); object-fit: cover; width: 100%; }
 
-.quote { text-align: center; }
+.quote { text-align: center; background: var(--bg-surface); }
 .quote blockquote { margin: 0 auto; max-width: 52ch; }
 .quote blockquote p { font-family: var(--ff-heading); font-style: italic; font-size: var(--fs-h5);
   line-height: 1.4; color: var(--heading-subtle); max-width: none; text-wrap: pretty; }
@@ -252,6 +252,15 @@ section { padding: var(--space-3xl) 0; }
     </div>
   </section>
 
+  <section class="quote">
+    <div class="wrap">
+      <blockquote>
+        <p>"Lyn is wonderful and easy to work with. She has a great eye for design and can really turn a house into a beautiful home. If you want a new look for your home or you want staging done to sell it for above asking price Lyn is the one you want to&nbsp;talk&nbsp;to."</p>
+        <cite>Amy R.</cite>
+      </blockquote>
+    </div>
+  </section>
+
   <section class="about" id="about">
     <div class="wrap">
       <img class="about__photo" id="about-photo"
@@ -264,15 +273,6 @@ section { padding: var(--space-3xl) 0; }
         <p><strong>Let me put my passion and expertise to use for you.</strong></p>
         <a class="btn" href="#">Schedule a Call</a>
       </div>
-    </div>
-  </section>
-
-  <section class="quote">
-    <div class="wrap">
-      <blockquote>
-        <p>"Lyn is wonderful and easy to work with. She has a great eye for design and can really turn a house into a beautiful home. If you want a new look for your home or you want staging done to sell it for above asking price Lyn is the one you want to&nbsp;talk&nbsp;to."</p>
-        <cite>Amy R.</cite>
-      </blockquote>
     </div>
   </section>
 </main>
