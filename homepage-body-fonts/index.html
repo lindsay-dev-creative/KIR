@@ -26,21 +26,37 @@
 
 
 :root {
-  --text-default: #28292A;
-  --text-subtle:  #43423F;
-  --text-muted:   #5D5E5F;
-  --text-accent:  #3A2120;
-  --text-inverse: #F1F2F2;
-  --heading-default: #0B1615;
-  --heading-subtle:  #1E2C2A;
-  --bg-page:           #F2F2ED;
-  --bg-surface:        #E0DFD7;
-  --bg-surface-sunken: #BFBEB7;
-  --btn-bg:          #3A2120;
-  --btn-text:        #F1F2F2;
-  --btn-hover-text:  #210D0C;
-  --btn-hover-border: #3A2120;
-  --band-dark: #364644;
+  /* Color tokens from Figma (KIR Brand Guidelines > Tokens, Light). Names match the Figma code syntax. */
+  --bg-page:      #F9F6F1; /* pewter/100 */
+  --bg-surface:   #D4CFC5; /* pewter/200 */
+  --bg-accent:    #DED7C8; /* brass/200 */
+  --bg-inverse:   #2F3B36; /* juniper/800 */
+  --text-heading: #1A1817; /* neutral/950 */
+  --text-body:    #3D3A39; /* neutral/700 */
+  --text-muted:   #5B5756; /* neutral/600 */
+  --text-link:    #5E3D3C; /* cordovan/700 */
+  --text-inverse: #F8F6F5; /* neutral/100 */
+  --icon-default: #634B1F; /* brass/700 */
+  --icon-subtle:  #81693E; /* brass/600 */
+  --icon-accent:  #3E4F48; /* juniper/700 */
+  --icon-inverse: #C9BDA3; /* brass/300 */
+  --border-subtle:  #D4CFC5; /* pewter/200 */
+  --border-default: #B8B3AA; /* pewter/300 */
+  --border-strong:  #837E76; /* pewter/500 */
+  --border-focus:   #3E4F48; /* juniper/700 */
+
+  /* Page roles, mapped onto the tokens above */
+  --text-default: var(--text-body);
+  --text-subtle:  var(--text-body);
+  --text-accent:  var(--text-link);
+  --heading-default: var(--text-heading);
+  --heading-subtle:  var(--text-heading);
+  --bg-surface-sunken: var(--border-default);
+  --btn-bg:          var(--text-link);
+  --btn-text:        var(--text-inverse);
+  --btn-hover-text:  var(--text-heading);
+  --btn-hover-border: var(--text-link);
+  --band-dark: var(--bg-inverse);
 
   --ff-heading: "KL Trust", Baskerville, serif;
   --ff-body: "Hanken Grotesk", Arial, sans-serif;
@@ -114,7 +130,7 @@ img { max-width: 100%; display: block; }
 .review .review__panel button[aria-pressed="true"] { background: #eee; color: #111; }
 
 /* Header */
-.site-header { background: var(--bg-page); border-bottom: 1px solid var(--bg-surface); }
+.site-header { background: var(--bg-page); border-bottom: 1px solid var(--border-subtle); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between;
   gap: var(--space-lg); padding-top: var(--space-md); padding-bottom: var(--space-md); }
 .logo img { height: 32px; width: auto; }
@@ -129,13 +145,14 @@ img { max-width: 100%; display: block; }
 .btn { display: inline-block; background: var(--btn-bg); color: var(--btn-text); text-decoration: none;
   font-family: var(--ff-body); font-weight: 600; font-size: var(--fs-base);
   padding: 12px 28px; border: 1px solid var(--btn-bg); transition: background .2s, color .2s; }
+.btn:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
 .btn:hover { background: transparent; color: var(--btn-hover-text); border-color: var(--btn-hover-border); }
 .btn--light { background: var(--text-inverse); color: var(--heading-default); border-color: var(--text-inverse); }
 .btn--light:hover { background: transparent; color: var(--text-inverse); border-color: var(--text-inverse); }
 
 /* Hero */
 .hero { position: relative; color: var(--text-inverse); background-color: var(--band-dark);
-  background-image: linear-gradient(rgba(11,22,21,.55), rgba(11,22,21,.55)), url("img/hero-kitchen.jpg");
+  background-image: linear-gradient(rgba(21,25,24,.55), rgba(21,25,24,.55)), url("img/hero-kitchen.jpg");
   background-size: cover; background-position: center; }
 .hero .wrap { padding-top: 9rem; padding-bottom: 9rem; text-align: center; }
 .hero h1 { color: var(--text-inverse); max-width: 16ch; margin-left: auto; margin-right: auto; }
@@ -170,7 +187,7 @@ section { padding: var(--space-3xl) 0; }
 .site-footer a.btn--light:hover { color: var(--text-inverse); }
 .footer__row { display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center;
   justify-content: space-between; margin-top: var(--space-2xl); padding-top: var(--space-lg);
-  border-top: 1px solid rgba(241,242,242,.2); font-size: var(--fs-sm); }
+  border-top: 1px solid rgba(248,246,245,.2); font-size: var(--fs-sm); }
 .footer__social { display: flex; gap: var(--space-lg); }
 </style>
 </head>
