@@ -96,10 +96,22 @@ img { max-width: 100%; display: block; }
 .review button[aria-pressed="true"] { background: #eee; color: #111; border-color: #eee; }
 .review button:focus-visible { outline: 2px solid #9ec5ff; outline-offset: 2px; }
 .review__info { flex-basis: 100%; opacity: .85; }
-.review select { font: inherit; color: #eee; background: #1b1b1b; border: 1px solid #555;
-  border-radius: 4px; padding: 6px 10px; cursor: pointer; }
-.review select.is-active { background: #eee; color: #111; border-color: #eee; }
-.review select:focus-visible { outline: 2px solid #9ec5ff; outline-offset: 2px; }
+/* More fonts: hamburger on the right of the font bar, panel drops down under it */
+.review__more { position: relative; margin-left: auto; }
+.review .review__burger { display: inline-flex; flex-direction: column; justify-content: center; gap: 4px;
+  width: 38px; height: 34px; padding: 0 10px; }
+.review__burger span { display: block; height: 2px; background: currentColor; border-radius: 1px; }
+.review .review__burger.is-active { background: #eee; color: #111; border-color: #eee; }
+.review__panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 220px;
+  background: #1b1b1b; border: 1px solid #555; border-radius: 6px; padding: 8px 0;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35); max-height: 75vh; overflow-y: auto; }
+.review__panel[hidden] { display: none; }
+.review__panel h2 { font-family: inherit; font-size: .75rem; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #999; margin: 8px 16px 4px; }
+.review .review__panel button { display: block; width: 100%; text-align: left; border: 0; border-radius: 0;
+  padding: 7px 16px; background: transparent; color: #eee; }
+.review .review__panel button:hover { background: #2c2c2c; }
+.review .review__panel button[aria-pressed="true"] { background: #eee; color: #111; }
 
 /* Header */
 .site-header { background: var(--bg-page); border-bottom: 1px solid var(--bg-surface); }
@@ -284,7 +296,7 @@ section { padding: var(--space-3xl) 0; }
   ];
   var LICENSE = "Free on Google Fonts (SIL Open Font License).";
 
-  // More fonts dropdown: free Google Fonts, loaded only when picked.
+  // More fonts (hamburger menu): free Google Fonts, loaded only when picked.
   var EXTRA = [
     { group: "Sans", name: "Inter", family: "Inter:WGHT", fallback: "Arial, sans-serif" },
     { group: "Sans", name: "DM Sans", family: "DM+Sans:WGHT", fallback: "Arial, sans-serif" },
@@ -321,7 +333,15 @@ section { padding: var(--space-3xl) 0; }
   var info = document.getElementById("font-info");
   var buttons = [];
   var current = 0;
-  var select = null;
+  var burger = null;
+  var panel = null;
+  var extraButtons = [];
+
+  function setMenu(open) {
+    if (!panel) { return; }
+    panel.hidden = !open;
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  }
 
   function apply(index) {
     if (index < 0 || index >= ALL.length) { index = 0; }
@@ -333,10 +353,8 @@ section { padding: var(--space-3xl) 0; }
     if (f.size) { root.style.setProperty("--fs-base", f.size); } else { root.style.removeProperty("--fs-base"); }
     if (f.tracking) { root.style.setProperty("--ls-body", f.tracking); } else { root.style.removeProperty("--ls-body"); }
     buttons.forEach(function (b, i) { b.setAttribute("aria-pressed", i === index ? "true" : "false"); });
-    if (select) {
-      select.value = f.extra ? f.id : "";
-      select.classList.toggle("is-active", !!f.extra);
-    }
+    extraButtons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-id") === f.id ? "true" : "false"); });
+    if (burger) { burger.classList.toggle("is-active", !!f.extra); }
     if (info) {
       info.textContent = f.extra ? f.name
         : f.name + ": " + f.note + " " + (f.license || LICENSE) + " Use the left and right arrow keys to switch.";
@@ -355,28 +373,40 @@ section { padding: var(--space-3xl) 0; }
       buttons.push(b);
     });
 
-    select = document.createElement("select");
-    select.setAttribute("aria-label", "More fonts");
-    var first = document.createElement("option");
-    first.value = "";
-    first.textContent = "More fonts";
-    select.appendChild(first);
+    var more = document.createElement("div");
+    more.className = "review__more";
+    burger = document.createElement("button");
+    burger.type = "button";
+    burger.className = "review__burger";
+    burger.setAttribute("aria-label", "More fonts");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-controls", "more-fonts");
+    burger.innerHTML = "<span></span><span></span><span></span>";
+    panel = document.createElement("div");
+    panel.className = "review__panel";
+    panel.id = "more-fonts";
+    panel.hidden = true;
     ["Sans", "Serif"].forEach(function (g) {
-      var og = document.createElement("optgroup");
-      og.label = g;
-      EXTRA.forEach(function (f) {
-        if (f.group !== g) { return; }
-        var o = document.createElement("option");
-        o.value = f.id;
-        o.textContent = f.name;
-        og.appendChild(o);
+      var h = document.createElement("h2");
+      h.textContent = g;
+      panel.appendChild(h);
+      ALL.forEach(function (f, idx) {
+        if (!f.extra || f.group !== g) { return; }
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = f.name;
+        b.setAttribute("data-id", f.id);
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () { apply(idx); setMenu(false); burger.focus(); });
+        panel.appendChild(b);
+        extraButtons.push(b);
       });
-      select.appendChild(og);
     });
-    select.addEventListener("change", function () {
-      for (var j = 0; j < ALL.length; j++) { if (ALL[j].id === select.value) { apply(j); return; } }
-    });
-    btnWrap.appendChild(select);
+    burger.addEventListener("click", function () { setMenu(panel.hidden); });
+    document.addEventListener("click", function (e) { if (!more.contains(e.target)) { setMenu(false); } });
+    more.appendChild(burger);
+    more.appendChild(panel);
+    btnWrap.appendChild(more);
   }
 
   var start = 0;
@@ -388,6 +418,7 @@ section { padding: var(--space-3xl) 0; }
 
   document.addEventListener("keydown", function (e) {
     var tag = (e.target && e.target.tagName) || "";
+    if (e.key === "Escape" && panel && !panel.hidden) { setMenu(false); burger.focus(); return; }
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") { return; }
     // Arrow keys cycle the four main fonts; from a dropdown font they jump back to them.
     var n = FONTS.length;
