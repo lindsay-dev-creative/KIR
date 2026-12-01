@@ -146,11 +146,8 @@ section { padding: var(--space-3xl) 0; }
 .section-intro { max-width: 60ch; margin-bottom: var(--space-2xl); }
 .projects { background: var(--bg-page); }
 .grid-3 { display: grid; gap: var(--space-xl); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.card__img { aspect-ratio: 4 / 3; display: grid; place-items: center; color: var(--text-inverse);
-  font-family: var(--ff-heading); font-size: var(--fs-h4); margin-bottom: var(--space-md); }
-.card__img--a { background: var(--band-dark); }
-.card__img--b { background: var(--text-accent); }
-.card__img--c { background: var(--bg-surface-sunken); color: var(--heading-default); }
+.card__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  background: var(--bg-surface-sunken); margin-bottom: var(--space-md); }
 .card h3 { font-size: var(--fs-h5); margin-bottom: var(--space-sm); }
 .card p { color: var(--text-subtle); }
 .link { font-weight: var(--fw-bold); text-decoration: none; border-bottom: 1px solid currentColor; }
@@ -217,19 +214,19 @@ section { padding: var(--space-3xl) 0; }
       </div>
       <div class="grid-3">
         <article class="card">
-          <div class="card__img card__img--a" aria-hidden="true">Switzer</div>
+          <img class="card__img" src="img/project-living-room.jpg" width="1201" height="1500" loading="lazy" alt="Living room with light gray sofas, navy pillows and a white fireplace wall">
           <h3>Switzer</h3>
           <p>Photos and the project story are coming soon.</p>
           <a class="link" href="#">View project</a>
         </article>
         <article class="card">
-          <div class="card__img card__img--b" aria-hidden="true">St. James</div>
+          <img class="card__img" src="img/project-kitchen.jpg" width="1200" height="1500" loading="lazy" alt="Kitchen with white oak cabinets, a marble backsplash and a matte black refrigerator">
           <h3>St. James</h3>
           <p>Photos and the project story are coming soon.</p>
           <a class="link" href="#">View project</a>
         </article>
         <article class="card">
-          <div class="card__img card__img--c" aria-hidden="true">Wood Valley</div>
+          <img class="card__img" src="img/project-family-room.jpg" width="1200" height="1500" loading="lazy" alt="Family room with white paneled walls, a gray sofa and a jute rug">
           <h3>Wood Valley</h3>
           <p>Photos and the project story are coming soon.</p>
           <a class="link" href="#">View project</a>
