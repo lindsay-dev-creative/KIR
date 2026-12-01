@@ -71,7 +71,10 @@ html { font-size: 16px; }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--bg-page); color: var(--text-default);
   font-family: var(--ff-body); font-weight: var(--fw-body); font-size: var(--fs-base); line-height: var(--lh-body);
+  letter-spacing: var(--ls-body, normal);
   -webkit-font-smoothing: antialiased; }
+/* Body tracking is per font; headings, logo text and the quote keep their own spacing. */
+h1, h2, h3, h4, h5, h6, .logo__text, .quote blockquote p { letter-spacing: normal; }
 h1, h2, h3, h4, h5, h6 { font-family: var(--ff-heading); font-weight: var(--fw-heading);
   line-height: var(--lh-heading); color: var(--heading-default); margin: 0 0 var(--space-md); }
 h1 { font-size: var(--fs-h1); } h2 { font-size: var(--fs-h2); } h3 { font-size: var(--fs-h3); }
@@ -271,7 +274,7 @@ section { padding: var(--space-3xl) 0; }
       license: "Available on Adobe Fonts, which covers the website. To use it in Canva, it needs a desktop license from MCKL Type: Regular, Italic, Medium and Bold for up to 3 users is $175." },
     { id: "newsreader", group: "Serif", name: "Newsreader", stack: '"Newsreader", Georgia, serif',
       note: "Editorial and warm, like a design magazine. Pairs well with Trust's classic feel." },
-    { id: "trust-3a", name: "Trust 3A", stack: '"KL Trust", Baskerville, serif',
+    { id: "trust-3a", name: "Trust 3A", stack: '"KL Trust", Baskerville, serif', tracking: "0.02em",
       note: "The same serif as the headings, so the whole brand uses one typeface.",
       license: "You already have a license for Trust 3A from MCKL Type." }
   ];
@@ -290,6 +293,7 @@ section { padding: var(--space-3xl) 0; }
     root.style.setProperty("--ff-body", f.stack);
     if (f.weight) { root.style.setProperty("--fw-body", f.weight); } else { root.style.removeProperty("--fw-body"); }
     if (f.size) { root.style.setProperty("--fs-base", f.size); } else { root.style.removeProperty("--fs-base"); }
+    if (f.tracking) { root.style.setProperty("--ls-body", f.tracking); } else { root.style.removeProperty("--ls-body"); }
     buttons.forEach(function (b, i) { b.setAttribute("aria-pressed", i === index ? "true" : "false"); });
     if (info) { info.textContent = f.name + ": " + f.note + " " + (f.license || LICENSE) + " Use the left and right arrow keys to switch."; }
     try { history.replaceState(null, "", "#" + f.id); } catch (e) { /* file:// or sandbox can block this; safe to ignore */ }
