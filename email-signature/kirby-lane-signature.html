@@ -10,28 +10,28 @@
   Images are hosted on GitHub Pages at https://kir.lindsaydev.com/email-signature/img/
   (repo lindsay-dev-creative/KIR). They load once that folder is live on the main branch.
 
-  Images are 2x PNGs shown at 1x size so they stay sharp on Retina screens.
-  The signature is a single-column table. Apple Mail keeps table cells and their padding when it is
-  pasted, but adds blank lines around an image that sits loose between divs, so the logo lives in its
-  own cell. No empty spacer divs: Mail turns them into tall blank lines.
-  Font: Times New Roman (Times New Roman, Times, serif). Installed on every Mac, iPhone, and Windows computer,
-  so the signature looks the same everywhere. The name is bold.
+  Built to survive Apple Mail, which strips tables, div spacing and image sizes when a signature is pasted:
+  - Lines are separated by <br> only, and every line carries its own font styles.
+  - The logo file is saved at its exact display size (169 x 34), so it can't double in size.
+  - The logo has a solid white background so the green lettering reads in dark mode.
+  - No background colors, which turn into grey boxes in dark mode.
+  Font: Times New Roman, installed on Macs, iPhones and Windows computers.
 -->
 </head>
 <body style="margin:0; padding:24px; background:#FFFFFF;">
 
 <!-- Signature starts -->
-<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; border-spacing:0;">
-<!-- Temporary email-change note. Remove this row once contacts have switched to lyn@kirbylane.co. -->
-<tr><td style="font-family:'Times New Roman', Times, serif; padding:0 0 14px 0; font-size:13px; line-height:20px; color:#3D3A39;">You can now reach me at <a href="mailto:lyn@kirbylane.co" style="color:#3D3A39; text-decoration:underline;">lyn@kirbylane.co</a>.</td></tr>
-<tr><td style="font-family:'Times New Roman', Times, serif; padding:0; font-size:20px; line-height:26px; font-weight:bold; color:#3D3A39;">Lyn Norton</td></tr>
-<tr><td style="font-family:'Times New Roman', Times, serif; padding:2px 0 0 0; font-size:13px; line-height:18px; color:#3E4F48;">Owner &amp; Design Director</td></tr>
-<tr><td style="font-family:'Times New Roman', Times, serif; padding:10px 0 0 0; font-size:13px; line-height:20px; color:#3D3A39;"><a href="tel:+18645803491" style="color:#3D3A39; text-decoration:none;">(864)&nbsp;580-3491</a></td></tr>
-<tr><td style="font-family:'Times New Roman', Times, serif; padding:2px 0 0 0; font-size:13px; line-height:20px; color:#3D3A39;"><a href="https://calendly.com/designer-4/15min" style="color:#3D3A39; text-decoration:underline;">Schedule a meeting</a></td></tr>
-<tr><td style="font-family:'Times New Roman', Times, serif; padding:2px 0 15px 0; border-bottom:1px solid #D4CFC5; font-size:13px; line-height:20px; color:#3D3A39;"><a href="https://www.instagram.com/kirbylane.co" style="color:#3D3A39; text-decoration:underline;">Instagram</a><span style="color:#A38B5B;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span><a href="https://www.facebook.com/kirbylane.co" style="color:#3D3A39; text-decoration:underline;">Facebook</a></td></tr>
-<tr><td style="padding:16px 0 0 0; font-size:0; line-height:0;"><img src="https://kir.lindsaydev.com/email-signature/img/kirby-lane-logo@2x.png" width="161" height="26" alt="Kirby Lane" style="display:block; border:0; width:161px; height:26px;"></td></tr>
-<tr><td style="font-family:'Times New Roman', Times, serif; padding:8px 0 0 0; font-size:13px; line-height:18px; font-style:italic; color:#5B5756;">Known by the builders, trusted by the owners</td></tr>
-</table>
+<div>
+<!-- Temporary email-change note. Remove this line once contacts have switched to lyn@kirbylane.co. -->
+<span style="font-family:'Times New Roman', Times, serif; font-size:13px; line-height:20px; color:#3D3A39;">You can now reach me at <a href="mailto:lyn@kirbylane.co" style="color:#3D3A39; text-decoration:underline;">lyn@kirbylane.co</a>.</span><br><br>
+<b><span style="font-family:'Times New Roman', Times, serif; font-size:20px; line-height:20px; color:#3D3A39;">Lyn Norton</span></b><br>
+<span style="font-family:'Times New Roman', Times, serif; font-size:13px; line-height:20px; color:#3E4F48;">Owner &amp; Design Director</span><br><br>
+<span style="font-family:'Times New Roman', Times, serif; font-size:13px; line-height:20px; color:#3D3A39;"><a href="tel:+18645803491" style="color:#3D3A39; text-decoration:none;">(864)&nbsp;580-3491</a></span><br>
+<span style="font-family:'Times New Roman', Times, serif; font-size:13px; line-height:20px; color:#3D3A39;"><a href="https://calendly.com/designer-4/15min" style="color:#3D3A39; text-decoration:underline;">Schedule a meeting</a></span><br>
+<span style="font-family:'Times New Roman', Times, serif; font-size:13px; line-height:20px; color:#3D3A39;"><a href="https://www.instagram.com/kirbylane.co" style="color:#3D3A39; text-decoration:underline;">Instagram</a><span style="color:#A38B5B;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span><a href="https://www.facebook.com/kirbylane.co" style="color:#3D3A39; text-decoration:underline;">Facebook</a></span><br><br>
+<img src="https://kir.lindsaydev.com/email-signature/img/kirby-lane-logo-email.png" width="169" height="34" alt="Kirby Lane" border="0"><br>
+<i><span style="font-family:'Times New Roman', Times, serif; font-size:13px; line-height:20px; color:#5B5756;">Known by the builders, trusted by the owners</span></i>
+</div>
 <!-- Signature ends -->
 
 </body>
